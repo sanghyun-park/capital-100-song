@@ -15,13 +15,14 @@ for i,(n,c) in enumerate(rows,1):
     trs.append(f'<div class="r b{(i-1)%5}"><div class=f>{im[0]}</div><div class=l>{im[1]}</div><div class="c">{w(n)}</div><div class="c cap">{w(c)}</div><div class=t>{im[2]}</div></div>')
 print(len(rows),'rows; unused:',set(F)-used)
 N=10; pages=[trs[i:i+N] for i in range(0,len(trs),N)]
-body=''.join('<section>'+''.join(p)+'</section>' for p in pages)
+body=''.join(f'<section>{"".join(p)}<footer>{i}</footer></section>' for i,p in enumerate(pages,1))
 css='''@page{size:A4 portrait;margin:0}*{box-sizing:border-box}body{margin:0;font-family:"NanumMyeongjo","Nanum Myeongjo","Batang",serif;color:#26242e;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-section{width:210mm;height:296.5mm;padding:8mm 8mm 0;break-after:page;overflow:hidden}section:last-child{break-after:auto}
+section{width:210mm;height:296.5mm;padding:6mm 8mm 0;break-after:page;overflow:hidden}section:last-child{break-after:auto}
 .r{display:grid;grid-template-columns:25mm 39mm 47mm 47mm 22mm;column-gap:2mm;align-items:center;height:26.6mm;margin-bottom:1.5mm;padding:0 3mm;border-radius:3mm}
 .b0{background:#fde8e1}.b1{background:#e2eefb}.b2{background:#fdf3cf}.b3{background:#e2f3e4}.b4{background:#ece5f7}
 img{display:block;margin:auto}.f img{height:17mm;background:#fff;border:.2mm solid #aaa}.l img{height:24mm;border-radius:1.5mm}.t img{height:22mm}
-.c{font-size:27pt;font-weight:800;text-align:center;line-height:1.15;min-width:0}.c span{white-space:nowrap}.cap{color:#b8431d}'''
+.c{font-size:27pt;font-weight:800;text-align:center;line-height:1.15;min-width:0}.c span{white-space:nowrap}.cap{color:#b8431d}
+footer{display:flex;align-items:center;justify-content:center;width:8mm;height:5.2mm;margin:0 auto;background:#e8e8e8;border-radius:1.8mm;font:700 8pt/1 "Malgun Gothic",sans-serif;color:#26242e}'''
 js='''document.fonts.ready.then(()=>{for(const e of document.querySelectorAll(".c")){let z=27;while(z>14&&[...e.children].some(x=>x.getBoundingClientRect().width>e.clientWidth)){z-=.5;e.style.fontSize=z+"pt"}}})'''
 h=S/'out.html'; h.write_text(f'<!doctype html><html lang=ko><meta charset=utf-8><title>나라와 수도</title><style>{css}</style>{body}<script>{js}</script>',encoding='utf-8')
 tmp=S/'out.pdf'; tmp.unlink(missing_ok=True)
